@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品質管理チームの運営</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .infographic-container {
+            max-width: 800px; /* 横幅を広げました */
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+        .infographic-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: #2c5282;
+            margin-bottom: 2rem;
+        }
+        .section-card {
+            background-color: #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #a0aec0;
+            padding-bottom: 0.5rem;
+        }
+        .section-header svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-right: 1rem;
+        }
+        .section-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2a4365;
+        }
+        .task-list {
+            list-style-type: none;
+            padding-left: 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .task-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .task-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+        }
+        .arrow-container {
+            display: flex;
+            justify-content: center;
+            margin: 0 -2rem; /* Adjusted margin */
+        }
+        .arrow-down {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 20px solid #4a5568;
+            margin: 1rem 0;
+        }
+        
+        /* New styles for nested cards */
+        .nested-card-container {
+            display: flex;
+            flex-direction: column; /* Default to column for mobile */
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .nested-card {
+            background-color: #e2e8f0; /* 親カードと同じ色に変更 */
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cbd5e0; /* Light border */
+        }
+        .nested-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #2a4365;
+        }
+        .nested-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .nested-card .task-list li {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .nested-card-container {
+                flex-direction: row; /* Row for desktop */
+            }
+        }
+    </style>
+</head>
+<body class="p-4 bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="infographic-container">
+        <h1 class="infographic-title">品質管理チームの運営</h1>
+
+        <!-- 品質管理チーム -->
+        <div class="section-card bg-blue-100">
+            <div class="section-header">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-blue-500">
+                  <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-2.625 6c-.414 0-.75.336-.75.75v6c0 .414.336.75.75.75h5.25a.75.75 0 0 0 .75-.75v-6a.75.75 0 0 0-.75-.75h-5.25Zm3.375 2.625a.75.75 0 0 0-1.5 0v3a.75.75 0 0 0 1.5 0v-3Zm1.5-1.5a.75.75 0 0 0-1.5 0v1.5a.75.75 0 0 0 1.5 0v-1.5Z" clip-rule="evenodd" />
+                </svg>
+                <h3>品質管理チーム</h3>
+            </div>
+            <p class="font-bold mb-2">● 管理対象：事業部責任者・支社長</p>
+            
+            <div class="nested-card-container">
+                <!-- 支社長への取り組み -->
+                <div class="nested-card">
+                    <h4 class="font-bold text-green-700">支社長向け</h4>
+                    <p class="font-bold mb-2">● 主な取り組み：</p>
+                    <ul class="task-list">
+                        <li>支社長業務実施チェックリスト確認（毎月）</li>
+                        <li>TLメンバーの運営陣サーベイ結果確認（毎月）</li>
+                    </ul>
+                </div>
+                <!-- 事業部責任者への取り組み -->
+                <div class="nested-card">
+                    <h4 class="font-bold text-purple-700">事業部責任者向け</h4>
+                    <p class="font-bold mb-2">● 主な取り組み：</p>
+                    <ul class="task-list">
+                        <li>事業部責任者研修実施（毎月）</li>
+                        <li>管轄メンバーの運営陣サーベイ結果確認（毎月）</li>
+                        <li>情報セキュリティ管理実施（半年に1度）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow-container">
+            <div class="arrow-down"></div>
+        </div>
+
+        <!-- 支社長 (メインの階層) -->
+        <div class="section-card bg-green-100">
+            <div class="section-header">
+                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-green-700">
+                    <path d="M4.5 3.75a3 3 0 0 0-3 3v.75h21v-.75a3 3 0 0 0-3-3h-15ZM4.5 9H19.5v.75c0 1.141-.643 2.115-1.574 2.659L15 14.25l-2.926-1.841A3.013 3.013 0 0 0 10.5 9.75V9H4.5Z" />
+                    <path fill-rule="evenodd" d="M12 1.5a.75.75 0 0 1 .75.75v.75a.75.75 0 0 1-1.5 0V2.25a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M12 17.25a.75.75 0 0 1 .75.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" />
+                </svg>
+                <h3>支社長</h3>
+            </div>
+            <p class="font-bold mb-2">● 管理対象：チームリーダー</p>
+            <ul class="task-list">
+                <li>チームリーダー登用試験実施（都度）</li>
+                <li>ウルサポメンタルヘルスサーベイ結果確認（毎月）</li>
+                <li>コンプラ・ガバナンス・モラル・情報セキュリティーテスト実施（半年に1度）</li>
+                <li>組織設計研修実施（毎月）</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
